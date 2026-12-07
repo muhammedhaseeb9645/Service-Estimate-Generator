@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Nikshan Care | Estimate Generator</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#dce3ed;--accent:#2563eb;--accent2:#1d4ed8;--soft:#eff6ff;--shadow:0 14px 40px rgba(15,23,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#101827;color:#fff;padding:18px clamp(16px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#1e40af);display:grid;place-items:center;font-weight:900;letter-spacing:-1px}.brand h1{font-size:17px;margin:0;letter-spacing:.5px}.brand p{margin:2px 0 0;color:#aebbd0;font-size:12px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:10px 14px;font:600 13px inherit;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px)}.btn-light{background:#263449;color:#fff}.btn-primary{background:var(--accent);color:#fff}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-danger{background:#fff1f2;color:#be123c}
+main{max-width:1440px;margin:auto;padding:24px clamp(12px,3vw,32px) 44px;display:grid;grid-template-columns:minmax(320px, .92fr) minmax(440px,1.08fr);gap:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:15px;margin:0}.panel-body{padding:18px 20px}
+.section-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:800;margin:18px 0 10px}.section-title:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0 5px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:10px 11px;font:14px inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #dbeafe}textarea{resize:vertical;min-height:78px}
+.items-head{display:grid;grid-template-columns:1fr 105px 34px;gap:8px;margin:8px 0 5px;color:var(--muted);font-size:11px;font-weight:700}
+.item-row{display:grid;grid-template-columns:1fr 105px 34px;gap:8px;margin-bottom:8px;align-items:center}.item-row input{min-width:0}.remove{height:38px;padding:0;color:#be123c;background:#fff1f2;font-size:18px}
+.add{width:100%;background:var(--soft);color:var(--accent);border:1px dashed #93c5fd;margin-top:4px}
+.hint{font-size:11px;color:var(--muted);margin-top:6px}
+.preview-wrap{position:sticky;top:14px}.preview-tools{display:flex;gap:7px}.preview-tools button{padding:8px 10px}
+.paper{background:#fff;color:#172033;padding:clamp(20px,3vw,38px);box-shadow:0 10px 35px rgba(15,23,42,.09);min-height:760px}
+.doc-top{display:flex;justify-content:space-between;gap:18px;border-bottom:2px solid #dbe3ef;padding-bottom:18px}.doc-brand h2{font-size:25px;letter-spacing:1px;margin:0;color:#172554}.doc-brand p{margin:3px 0;color:#64748b;font-size:12px}.doc-meta{text-align:right}.doc-meta strong{display:block;font-size:15px;letter-spacing:.8px}.doc-meta span{display:block;font-size:12px;color:#64748b;margin-top:5px}
+.doc-title{font-size:17px;margin:22px 0 12px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #dbe3ef;border-radius:8px;overflow:hidden}.detail{padding:10px 12px;border-bottom:1px solid #e5eaf1}.detail:nth-child(odd){border-right:1px solid #e5eaf1}.detail small{display:block;color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}.detail b{display:block;margin-top:3px;font-size:13px;overflow-wrap:anywhere}
+.block-title{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#475569;font-weight:800;margin:22px 0 8px}
+.description{border:1px solid #dbe3ef;border-radius:8px;padding:12px;font-size:12px;white-space:pre-line;min-height:74px;color:#334155}
+table{width:100%;border-collapse:collapse;font-size:12px}th{background:#f1f5f9;color:#334155;text-align:left;font-size:11px}th,td{padding:11px 10px;border:1px solid #dbe3ef}th:last-child,td:last-child{text-align:right;width:120px}.total-row td{font-weight:800;background:#f8fafc}.total-amount{font-size:17px;color:#1d4ed8}
+.notes{padding-left:18px;color:#475569;font-size:11px}.notes li{margin:7px 0}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:48px;font-size:11px;color:#475569}.sign-line{border-top:1px solid #94a3b8;padding-top:7px;margin-top:28px}
+.doc-footer{border-top:1px solid #dbe3ef;margin-top:28px;padding-top:10px;color:#94a3b8;font-size:9px;text-align:center}
+@media(max-width:980px){main{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:0}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.detail-grid{grid-template-columns:1fr}.detail:nth-child(odd){border-right:0}.doc-top{flex-direction:column}.doc-meta{text-align:left}.items-head,.item-row{grid-template-columns:1fr 88px 32px}.paper{padding:18px}.panel-body{padding:15px}}
+@media print{body{background:#fff}.no-print,header,main>.panel:first-child,.panel-head{display:none!important}main{display:block;padding:0;max-width:none}.preview-wrap{position:static}.panel{border:0;box-shadow:none}.panel-body{padding:0}.paper{box-shadow:none;padding:12mm;min-height:0}@page{size:A4;margin:10mm}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">NC</div><div><h1>NIKSHAN CARE</h1><p>Service & Repair Estimate Generator</p></div></div>
+  <div class="head-actions">
+    <button class="btn-light" id="themeBtn" type="button">☼ Theme</button>
+    <button class="btn-primary" id="printTop" type="button">Print / Save PDF</button>
+  </div>
+</header>
+<main>
+<section class="panel">
+  <div class="panel-head"><h2>Estimate information</h2><button class="btn-outline" id="resetBtn" type="button">Reset</button></div>
+  <div class="panel-body">
+    <div class="section-title">Service provider & job</div>
+    <div class="grid">
+      <div class="field"><label for="provider">Service Provider</label><input id="provider" value="Nikshan Care"></div>
+      <div class="field"><label for="technician">Technician</label><input id="technician" value="Muhammed Haseeb"></div>
+      <div class="field"><label for="job">Job Number</label><input id="job" value="606200986"></div>
+      <div class="field"><label for="date">Estimate Date</label><input id="date" type="date" value="2026-11-26"></div>
+    </div>
+    <div class="section-title">Device details</div>
+    <div class="grid">
+      <div class="field full"><label for="model">Model / Product</label><input id="model" value="iPhone 15 Black 128GB"></div>
+      <div class="field full"><label for="serial">Serial Number / IMEI</label><input id="serial" value="CDG7W4J76Q"></div>
+    </div>
+    <div class="section-title">Issue & diagnosis</div>
+    <div class="field"><label for="diagnosis">Description / Diagnostic Details</label><textarea id="diagnosis">Device experienced a fall and has deep dents on the top-left side. Cellular connectivity and the front camera are malfunctioning; the front camera issue is intermittent.
+
+Inspection: Physical dents on the top-left and top-right areas of the enclosure, cosmetic marks around the rear camera ring, and minor usage scratches on the display.
+
+Diagnostic result: Front Camera Sensor Test failed during functional testing.</textarea></div>
+    <div class="section-title">Estimate items</div>
+    <div class="items-head"><span>Description</span><span>Amount (₹)</span><span></span></div>
+    <div id="items">
+      <div class="item-row"><input class="item-name" value="iPhone 15 Service / Mid System Repair" aria-label="Description"><input class="item-price" type="number" min="0" step="0.01" value="22000" aria-label="Amount"><button class="remove" type="button" title="Remove item">×</button></div>
+    </div>
+    <button class="add" id="addItem" type="button">＋ Add estimate item</button>
+    <div class="hint">Enter each repair, part or service charge separately. Total updates automatically.</div>
+    <div class="section-title">Notes & conditions</div>
+    <div class="field"><label for="notes">Terms (one note per line)</label><textarea id="notes">This is a tentative service estimate. The final amount may change after detailed inspection and confirmation of the required repair.
+Any replacement parts, service warranty, and applicable terms will be confirmed by Nikshan Care at the time of service.
+This estimate is valid for 7 days from the date of issue.</textarea></div>
+  </div>
+</section>
+
+<section class="panel preview-wrap">
+  <div class="panel-head"><h2>Live estimate preview</h2><div class="preview-tools no-print"><button class="btn-outline" id="copyBtn" type="button">Copy details</button><button class="btn-primary" id="printBtn" type="button">PDF / Print</button></div></div>
+  <div class="panel-body">
+    <article class="paper" id="paper">
+      <div class="doc-top">
+        <div class="doc-brand"><h2 id="pProvider">NIKSHAN CARE</h2><p>Device Service & Repair</p></div>
+        <div class="doc-meta"><strong>SERVICE ESTIMATE</strong><span>Date: <b id="pDate"></b></span><span>Job No: <b id="pJob"></b></span></div>
+      </div>
+      <h3 class="doc-title">Customer / Device Details</h3>
+      <div class="detail-grid">
+        <div class="detail"><small>Model / Product</small><b id="pModel"></b></div>
+        <div class="detail"><small>Serial Number / IMEI</small><b id="pSerial"></b></div>
+        <div class="detail"><small>Service Provider</small><b id="pProvider2"></b></div>
+        <div class="detail"><small>Technician</small><b id="pTech"></b></div>
+      </div>
+      <div class="block-title">Service / Diagnostic Details</div>
+      <div class="description" id="pDiagnosis"></div>
+      <div class="block-title">Estimate</div>
+      <table><thead><tr><th>Description</th><th>Amount (INR)</th></tr></thead><tbody id="pItems"></tbody><tfoot><tr class="total-row"><td>Total Estimate</td><td class="total-amount" id="pTotal">₹22,000.00</td></tr></tfoot></table>
+      <div class="block-title">Notes & Conditions</div><ul class="notes" id="pNotes"></ul>
+      <div class="signatures">
+        <div><b>For <span id="pSignProvider">Nikshan Care</span></b><div class="sign-line">Technician: <span id="pSignTech">Muhammed Haseeb</span><br><br>Authorized Signature</div></div>
+        <div><b>Customer Approval</b><div class="sign-line">Name: __________________________<br><br>Signature: _______________________</div></div>
+      </div>
+      <div class="doc-footer">Thank you for choosing <span id="pFooter">Nikshan Care</span>.</div>
+    </article>
+  </div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fields = ['provider','technician','job','date','model','serial','diagnosis','notes'];
+const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2}).format(n || 0);
+function safe(v){return String(v ?? '').trim() || '—'}
+function dateText(v){if(!v)return '—';const [y,m,d]=v.split('-');return `${d}-${m}-${y}`}
+function getItems(){return [...document.querySelectorAll('.item-row')].map(row=>({name:row.querySelector('.item-name').value.trim(),price:Math.max(0,Number(row.querySelector('.item-price').value)||0)}))}
+function update(){
+  $('pProvider').textContent=safe($('provider').value).toUpperCase();
+  $('pProvider2').textContent=safe($('provider').value);
+  $('pSignProvider').textContent=safe($('provider').value);
+  $('pFooter').textContent=safe($('provider').value);
+  $('pTech').textContent=safe($('technician').value);
+  $('pSignTech').textContent=safe($('technician').value);
+  $('pJob').textContent=safe($('job').value);
+  $('pDate').textContent=dateText($('date').value);
+  $('pModel').textContent=safe($('model').value);
+  $('pSerial').textContent=safe($('serial').value);
+  $('pDiagnosis').textContent=$('diagnosis').value.trim() || 'No diagnostic details provided.';
+  const items=getItems();let total=0;$('pItems').innerHTML='';
+  items.forEach(it=>{total+=it.price;const tr=document.createElement('tr');const td1=document.createElement('td'),td2=document.createElement('td');td1.textContent=it.name||'Service / Repair';td2.textContent=money(it.price);tr.append(td1,td2);$('pItems').append(tr)});
+  $('pTotal').textContent=money(total);
+  $('pNotes').innerHTML='';$('notes').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(note=>{const li=document.createElement('li');li.textContent=note;$('pNotes').append(li)});
+}
+function addItem(name='',price=''){const row=document.createElement('div');row.className='item-row';row.innerHTML='<input class="item-name" aria-label="Description" placeholder="Part / service description"><input class="item-price" aria-label="Amount" type="number" min="0" step="0.01" placeholder="0.00"><button class="remove" type="button" title="Remove item">×</button>';row.querySelector('.item-name').value=name;row.querySelector('.item-price').value=price;$('items').append(row);update()}
+$('items').addEventListener('input',update);
+$('items').addEventListener('click',e=>{if(e.target.closest('.remove')){if(document.querySelectorAll('.item-row').length>1)e.target.closest('.item-row').remove();else{e.target.closest('.item-row').querySelector('.item-name').value='';e.target.closest('.item-row').querySelector('.item-price').value=''}update()}});
+$('addItem').addEventListener('click',()=>addItem());
+fields.forEach(id=>$(id).addEventListener('input',update));
+function printDoc(){window.print()}
+$('printBtn').addEventListener('click',printDoc);$('printTop').addEventListener('click',printDoc);
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Reset all estimate fields to the original sample?'))return;location.reload()});
+$('themeBtn').addEventListener('click',()=>{const dark=document.body.dataset.dark!=='1';document.body.dataset.dark=dark?'1':'0';if(dark){document.documentElement.style.setProperty('--bg','#0b1220');document.documentElement.style.setProperty('--panel','#111c2e');document.documentElement.style.setProperty('--ink','#e5edf8');document.documentElement.style.setProperty('--muted','#9aabc2');document.documentElement.style.setProperty('--line','#2b3a50')}else{['--bg','--panel','--ink','--muted','--line'].forEach((x,i)=>document.documentElement.style.removeProperty(x))}});
+$('copyBtn').addEventListener('click',async()=>{const text=`${$('provider').value}\nSERVICE ESTIMATE\nDate: ${dateText($('date').value)} | Job No: ${$('job').value}\nModel: ${$('model').value}\nSerial: ${$('serial').value}\nTechnician: ${$('technician').value}\n\n${$('diagnosis').value}\n\n${getItems().map(x=>`${x.name}: ${money(x.price)}`).join('\n')}\nTotal: ${$('pTotal').textContent}`;try{await navigator.clipboard.writeText(text);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy details',1600)}catch(e){alert('Copy is not available in this browser. You can print or save as PDF instead.')}});
+update();
+</script>
+</body>
+</html>
