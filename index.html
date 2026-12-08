@@ -18,7 +18,9 @@ main{max-width:1440px;margin:auto;padding:24px clamp(12px,3vw,32px) 44px;display
 .section-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:800;margin:18px 0 10px}.section-title:first-child{margin-top:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0 5px}
 input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:10px 11px;font:14px inherit;outline:none}
+input[type="checkbox"]{width:auto;accent-color:var(--accent)}
 input:focus,textarea:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #dbeafe}textarea{resize:vertical;min-height:78px}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600;color:var(--ink)}
 .items-head{display:grid;grid-template-columns:1fr 105px 34px;gap:8px;margin:8px 0 5px;color:var(--muted);font-size:11px;font-weight:700}
 .item-row{display:grid;grid-template-columns:1fr 105px 34px;gap:8px;margin-bottom:8px;align-items:center}.item-row input{min-width:0}.remove{height:38px;padding:0;color:#be123c;background:#fff1f2;font-size:18px}
 .add{width:100%;background:var(--soft);color:var(--accent);border:1px dashed #93c5fd;margin-top:4px}
@@ -31,7 +33,7 @@ input:focus,textarea:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3p
 .block-title{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#475569;font-weight:800;margin:22px 0 8px}
 .description{border:1px solid #dbe3ef;border-radius:8px;padding:12px;font-size:12px;white-space:pre-line;min-height:74px;color:#334155}
 .findings-box{border:1px solid #dbe3ef;background:#f8fafc;border-radius:8px;padding:12px;font-size:12px;white-space:pre-line;min-height:54px;color:#1e293b}
-table{width:100%;border-collapse:collapse;font-size:12px}th{background:#f1f5f9;color:#334155;text-align:left;font-size:11px}th,td{padding:11px 10px;border:1px solid #dbe3ef}th:last-child,td:last-child{text-align:right;width:120px}.total-row td{font-weight:800;background:#f8fafc}.total-amount{font-size:17px;color:#1d4ed8}
+table{width:100%;border-collapse:collapse;font-size:12px}th{background:#f1f5f9;color:#334155;text-align:left;font-size:11px}th,td{padding:11px 10px;border:1px solid #dbe3ef}th:last-child,td:last-child{text-align:right;width:120px}.subtotal-row td{background:#f8fafc;font-weight:600;color:#334155}.tax-row td{background:#f8fafc;font-weight:600;color:#334155}.total-row td{font-weight:800;background:#eff6ff}.total-amount{font-size:17px;color:#1d4ed8}
 .notes{padding-left:18px;color:#475569;font-size:11px}.notes li{margin:7px 0}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:48px;font-size:11px;color:#475569}.sign-line{border-top:1px solid #94a3b8;padding-top:7px;margin-top:28px}
 .doc-footer{border-top:1px solid #dbe3ef;margin-top:28px;padding-top:10px;color:#94a3b8;font-size:9px;text-align:center}
 @media(max-width:980px){main{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:0}}
@@ -85,7 +87,8 @@ Diagnostic result: Front Camera Sensor Test failed during functional testing.</t
       <div class="item-row"><input class="item-name" value="iPhone 15 Service / Mid System Repair" aria-label="Description"><input class="item-price" type="number" min="0" step="0.01" value="22000" aria-label="Amount"><button class="remove" type="button" title="Remove item">×</button></div>
     </div>
     <button class="add" id="addItem" type="button">＋ Add estimate item</button>
-    <div class="hint">Enter each repair, part or service charge separately. Total and auto-save update automatically.</div>
+    <label class="check-row" for="gstEnabled"><input id="gstEnabled" type="checkbox" checked> Apply 18% GST</label>
+    <div class="hint">Enter each repair, part or service charge separately. Subtotal, 18% GST, total, and auto-save update automatically.</div>
     <div class="section-title">Notes & conditions</div>
     <div class="field"><label for="notes">Terms (one note per line)</label><textarea id="notes">This is a tentative service estimate. The final amount may change after detailed inspection and confirmation of the required repair.
 Any replacement parts, service warranty, and applicable terms will be confirmed by Nikshan Care at the time of service.
@@ -114,7 +117,15 @@ This estimate is valid for 7 days from the date of issue.</textarea></div>
       <div class="block-title">Findings</div>
       <div class="findings-box" id="pFindings"></div>
       <div class="block-title">Estimate</div>
-      <table><thead><tr><th>Description</th><th>Amount (INR)</th></tr></thead><tbody id="pItems"></tbody><tfoot><tr class="total-row"><td>Total Estimate</td><td class="total-amount" id="pTotal">₹22,000.00</td></tr></tfoot></table>
+      <table>
+        <thead><tr><th>Description</th><th>Amount (INR)</th></tr></thead>
+        <tbody id="pItems"></tbody>
+        <tfoot>
+          <tr class="subtotal-row"><td>Subtotal</td><td id="pSubtotal">₹22,000.00</td></tr>
+          <tr class="tax-row" id="pGstRow"><td>GST (18%)</td><td id="pGst">₹3,960.00</td></tr>
+          <tr class="total-row"><td>Total Estimate</td><td class="total-amount" id="pTotal">₹25,960.00</td></tr>
+        </tfoot>
+      </table>
       <div class="block-title">Notes & Conditions</div><ul class="notes" id="pNotes"></ul>
       <div class="signatures">
         <div><b>For <span id="pSignProvider">Nikshan Care</span></b><div class="sign-line">Technician: <span id="pSignTech">Muhammed Haseeb</span><br><br>Authorized Signature</div></div>
@@ -127,6 +138,7 @@ This estimate is valid for 7 days from the date of issue.</textarea></div>
 </main>
 <script>
 const STORAGE_KEY = 'nikshan_care_estimate_v1';
+const GST_RATE = 0.18;
 const $ = id => document.getElementById(id);
 const fields = ['customer','provider','technician','job','date','model','serial','diagnosis','findings','notes'];
 const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2}).format(n || 0);
@@ -134,10 +146,19 @@ function safe(v){return String(v ?? '').trim() || '—'}
 function dateText(v){if(!v)return '—';const [y,m,d]=v.split('-');return `${d}-${m}-${y}`}
 function getItems(){return [...document.querySelectorAll('.item-row')].map(row=>({name:row.querySelector('.item-name').value.trim(),price:Math.max(0,Number(row.querySelector('.item-price').value)||0)}))}
 
+function calcTotals(){
+  const subtotal = getItems().reduce((sum, it) => sum + it.price, 0);
+  const gstEnabled = $('gstEnabled').checked;
+  const gst = gstEnabled ? subtotal * GST_RATE : 0;
+  const total = subtotal + gst;
+  return { subtotal, gst, total, gstEnabled };
+}
+
 function saveState(){
   try{
     const state = {
       dark: document.body.dataset.dark === '1',
+      gstEnabled: $('gstEnabled').checked,
       items: getItems()
     };
     fields.forEach(id => { state[id] = $(id).value; });
@@ -156,6 +177,7 @@ function loadState(){
     fields.forEach(id => {
       if(typeof state[id] === 'string') $(id).value = state[id];
     });
+    if(typeof state.gstEnabled === 'boolean') $('gstEnabled').checked = state.gstEnabled;
     if(Array.isArray(state.items) && state.items.length){
       $('items').innerHTML = '';
       state.items.forEach(it => addItem(it.name, it.price, false));
@@ -185,10 +207,8 @@ function update(){
   $('pFindings').textContent = $('findings').value.trim() || 'No findings recorded.';
 
   const items = getItems();
-  let total = 0;
   $('pItems').innerHTML = '';
   items.forEach(it => {
-    total += it.price;
     const tr = document.createElement('tr');
     const td1 = document.createElement('td'), td2 = document.createElement('td');
     td1.textContent = it.name || 'Service / Repair';
@@ -196,6 +216,11 @@ function update(){
     tr.append(td1, td2);
     $('pItems').append(tr);
   });
+
+  const { subtotal, gst, total, gstEnabled } = calcTotals();
+  $('pSubtotal').textContent = money(subtotal);
+  $('pGstRow').style.display = gstEnabled ? '' : 'none';
+  $('pGst').textContent = money(gst);
   $('pTotal').textContent = money(total);
 
   $('pNotes').innerHTML = '';
@@ -244,6 +269,7 @@ $('items').addEventListener('click', e => {
   }
 });
 $('addItem').addEventListener('click', () => addItem());
+$('gstEnabled').addEventListener('change', update);
 fields.forEach(id => $(id).addEventListener('input', update));
 
 function printDoc(){ window.print(); }
@@ -259,7 +285,9 @@ $('resetBtn').addEventListener('click', () => {
 $('themeBtn').addEventListener('click', () => applyTheme(document.body.dataset.dark !== '1', true));
 
 $('copyBtn').addEventListener('click', async () => {
-  const text = `${$('provider').value}\nSERVICE ESTIMATE\nDate: ${dateText($('date').value)} | Job No: ${$('job').value}\nCustomer: ${safe($('customer').value)}\nModel: ${$('model').value}\nSerial: ${$('serial').value}\nTechnician: ${$('technician').value}\n\nDiagnostic Result:\n${$('diagnosis').value}\n\nFindings:\n${$('findings').value}\n\n${getItems().map(x => `${x.name}: ${money(x.price)}`).join('\n')}\nTotal: ${$('pTotal').textContent}`;
+  const { subtotal, gst, total, gstEnabled } = calcTotals();
+  const gstLines = gstEnabled ? `\nSubtotal: ${money(subtotal)}\nGST (18%): ${money(gst)}` : '';
+  const text = `${$('provider').value}\nSERVICE ESTIMATE\nDate: ${dateText($('date').value)} | Job No: ${$('job').value}\nCustomer: ${safe($('customer').value)}\nModel: ${$('model').value}\nSerial: ${$('serial').value}\nTechnician: ${$('technician').value}\n\nDiagnostic Result:\n${$('diagnosis').value}\n\nFindings:\n${$('findings').value}\n\n${getItems().map(x => `${x.name}: ${money(x.price)}`).join('\n')}${gstLines}\nTotal: ${money(total)}`;
   try{
     await navigator.clipboard.writeText(text);
     $('copyBtn').textContent = 'Copied!';
